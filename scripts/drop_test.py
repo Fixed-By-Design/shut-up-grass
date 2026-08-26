@@ -87,6 +87,10 @@ time.sleep(2)
 cmd = rcon()
 cmd("forceload add 0 0")
 cmd("summon minecraft:armor_stand 0 203 0 {NoGravity:1b}")
+for _ in range(20):
+    if "passed" in cmd("execute if entity @e[type=armor_stand]"):
+        break
+    time.sleep(0.5)
 for name, block, tool in cases:
     cmd("kill @e[type=item]")
     cmd(f"setblock 0 200 0 {block}")
@@ -95,6 +99,13 @@ for name, block, tool in cases:
     else:
         result = cmd(f"loot spawn 0 201 0 mine 0 200 0 {tool}".rstrip())
     print(f"{name:34s} | {result.strip()}")
+config["non_player_breaks"] = "VANILLA"
+json.dump(config, open(config_path, "w"), indent=2)
+cmd("reload")
+time.sleep(2)
+cmd("kill @e[type=item]")
+cmd("setblock 0 200 0 minecraft:poppy")
+print(f"{'after /reload to VANILLA, poppy, hand':34s} | {cmd('loot spawn 0 201 0 mine 0 200 0').strip()}")
 cmd("kill @e[type=item]")
 cmd("kill @e[type=armor_stand]")
 cmd("setblock 0 200 0 minecraft:air")

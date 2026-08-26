@@ -39,4 +39,4 @@ Java 17, 21 and 25 must be installed; Gradle picks the toolchain per version.
 
 ## Testing
 
-`scripts/drop_test.py <node>` prepares `run/<node>` (eula, rcon, `non_player_breaks` set to `APPLY_RULES` because rcon has no player entity), boots the dev server and runs `/loot spawn ... mine ...` against poppies, leaves, saplings, wheat, nether wart and grass with a hand, a hoe, shears, a plain pickaxe and a Silk Touch pickaxe, printing what dropped. Item syntax and block ids follow the node's Minecraft version.
+`scripts/drop_test.py <node>` prepares `run/<node>` (eula, rcon, `non_player_breaks` set to `APPLY_RULES` because rcon has no player entity), boots the dev server and runs `/loot spawn ... mine ...` against poppies, leaves, saplings, wheat, nether wart and grass with a hand, a hoe, shears, a plain pickaxe and a Silk Touch pickaxe, printing what dropped, then flips `non_player_breaks` on disk and checks `/reload` picks it up. Item syntax and block ids follow the node's Minecraft version.
