@@ -6,14 +6,14 @@
     "description": "Vegetation only drops when broken with the right tool. Every rule is configurable.",
     "authors": ["Aqu1tain"],
     "contact": {
-        "sources": "https://github.com/Fixed-By-Design/harvest-tools"
+        "sources": "https://github.com/Fixed-By-Design/shut-up-grass"
     },
     "license": "CC-BY-NC-SA-4.0",
     "environment": "*",
     "entrypoints": {
-        "main": ["com.akitain.harvesttools.HarvestTools"]
+        "main": ["com.akitain.shutupgrass.ShutUpGrass"]
     },
-    "mixins": ["harvest-tools.mixins.json"],
+    "mixins": ["shut-up-grass.mixins.json"],
     "depends": {
         "fabricloader": ">=0.15",
         "minecraft": "${minecraft}"

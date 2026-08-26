@@ -1,7 +1,7 @@
-package com.akitain.harvesttools;
+package com.akitain.shutupgrass;
 
-import com.akitain.harvesttools.config.DropRule;
-import com.akitain.harvesttools.config.HarvestToolsConfig;
+import com.akitain.shutupgrass.config.DropRule;
+import com.akitain.shutupgrass.config.ShutUpGrassConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,11 +34,11 @@ public final class DropRules {
     private DropRules() {
     }
 
-    public static void reload(HarvestToolsConfig config) {
+    public static void reload(ShutUpGrassConfig config) {
         List<CompiledRule> compiled = new ArrayList<>();
         for (DropRule rule : config.rules) compiled.add(CompiledRule.of(rule));
         rules = List.copyOf(compiled);
-        applyToNonPlayerBreaks = config.nonPlayerBreaks == HarvestToolsConfig.NonPlayerBreaks.APPLY_RULES;
+        applyToNonPlayerBreaks = config.nonPlayerBreaks == ShutUpGrassConfig.NonPlayerBreaks.APPLY_RULES;
     }
 
     public static boolean allows(BlockBehaviour.BlockStateBase state, LootParams.Builder params) {
@@ -100,7 +100,7 @@ public final class DropRules {
 
         private static Identifier parse(DropRule rule, String raw) {
             Identifier id = Identifier.tryParse(raw);
-            if (id == null) HarvestTools.LOGGER.warn("Rule '{}': ignoring invalid id '{}'", rule.name, raw);
+            if (id == null) ShutUpGrass.LOGGER.warn("Rule '{}': ignoring invalid id '{}'", rule.name, raw);
             return id;
         }
 

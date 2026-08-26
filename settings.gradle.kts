@@ -22,4 +22,4 @@ stonecutter {
     }
 }
 
-rootProject.name = "harvest-tools"
+rootProject.name = "shut-up-grass"

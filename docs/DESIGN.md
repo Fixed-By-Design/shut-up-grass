@@ -14,7 +14,7 @@ Right-click harvesting (sweet berries, cave vines, etc.) does not go through blo
 
 Default rules, in order: leaves (hoe), saplings (hoe), flowers (hoe or shears), crops + nether wart (hoe), grass and ferns (hoe or shears). All accept Silk Touch. Leaves come before flowers on purpose: since 1.21.5 `#minecraft:flowers` contains `cherry_leaves`, `flowering_azalea_leaves` and `mangrove_propagule`.
 
-Config is plain Gson (`config/harvest-tools.json`), loaded in `onInitialize` and again whenever `MinecraftServer.reloadResources` runs (`/reload`, datapack changes) through `MinecraftServerMixin`. Ids that do not resolve on the running version are skipped with a warning, so the same file works from 1.20 to 26.2.
+Config is plain Gson (`config/shut-up-grass.json`), loaded in `onInitialize` and again whenever `MinecraftServer.reloadResources` runs (`/reload`, datapack changes) through `MinecraftServerMixin`. Ids that do not resolve on the running version are skipped with a warning, so the same file works from 1.20 to 26.2.
 
 ## Multi-version layout
 

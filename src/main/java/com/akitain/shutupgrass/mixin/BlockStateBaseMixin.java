@@ -1,6 +1,6 @@
-package com.akitain.harvesttools.mixin;
+package com.akitain.shutupgrass.mixin;
 
-import com.akitain.harvesttools.DropRules;
+import com.akitain.shutupgrass.DropRules;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -15,7 +15,7 @@ import java.util.List;
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public abstract class BlockStateBaseMixin {
     @Inject(method = "getDrops", at = @At("HEAD"), cancellable = true)
-    private void harvestTools$filterDrops(LootParams.Builder params, CallbackInfoReturnable<List<ItemStack>> cir) {
+    private void shutUpGrass$filterDrops(LootParams.Builder params, CallbackInfoReturnable<List<ItemStack>> cir) {
         if (DropRules.allows((BlockBehaviour.BlockStateBase) (Object) this, params)) return;
         cir.setReturnValue(new ArrayList<>());
     }

@@ -1,6 +1,6 @@
 {
     "required": true,
-    "package": "com.akitain.harvesttools.mixin",
+    "package": "com.akitain.shutupgrass.mixin",
     "compatibilityLevel": "${java}",
     "mixins": [
         "BlockStateBaseMixin",

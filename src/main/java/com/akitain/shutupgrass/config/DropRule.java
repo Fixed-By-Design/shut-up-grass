@@ -1,4 +1,4 @@
-package com.akitain.harvesttools.config;
+package com.akitain.shutupgrass.config;
 
 import java.util.ArrayList;
 import java.util.List;

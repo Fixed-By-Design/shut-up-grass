@@ -1,4 +1,4 @@
-# Harvest Tools
+# Shut Up, Grass
 
 Vegetation only drops when you break it with the right tool. Leaves, saplings, flowers, crops and grass need a hoe (or shears for flowers and grass, or any Silk Touch tool); otherwise the block drops nothing. Every rule is configurable.
 
@@ -6,7 +6,7 @@ Fabric, Minecraft 1.20 through 26.2, one codebase built with [Stonecutter](https
 
 ## Configuration
 
-`config/harvest-tools.json` is written on first launch. Rules are checked in order and the first one whose `blocks` match wins. A drop is allowed when the held item matches any entry in `tools` or carries any enchantment listed in `enchantments`. Entries starting with `#` are tags.
+`config/shut-up-grass.json` is written on first launch. Rules are checked in order and the first one whose `blocks` match wins. A drop is allowed when the held item matches any entry in `tools` or carries any enchantment listed in `enchantments`. Entries starting with `#` are tags.
 
 ```json
 {
@@ -39,4 +39,4 @@ Java 17, 21 and 25 must be installed; Gradle picks the toolchain per version.
 
 ## Testing
 
-`scripts/drop_test.py <node> [legacy]` boots the dev server of one node, enables rcon on it and runs `/loot spawn ... mine ...` against poppies, leaves, saplings, wheat, nether wart and grass with a hand, a hoe, shears, a plain pickaxe and a Silk Touch pickaxe, printing what dropped. Set `non_player_breaks` to `APPLY_RULES` in `run/<node>/config/harvest-tools.json` first, since rcon has no player entity. Pass `legacy` for 1.20.1 to 1.20.4.
+`scripts/drop_test.py <node> [legacy]` boots the dev server of one node, enables rcon on it and runs `/loot spawn ... mine ...` against poppies, leaves, saplings, wheat, nether wart and grass with a hand, a hoe, shears, a plain pickaxe and a Silk Touch pickaxe, printing what dropped. Set `non_player_breaks` to `APPLY_RULES` in `run/<node>/config/shut-up-grass.json` first, since rcon has no player entity. Pass `legacy` for 1.20.1 to 1.20.4.
