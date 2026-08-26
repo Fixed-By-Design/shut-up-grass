@@ -14,7 +14,7 @@ Right-click harvesting (sweet berries, cave vines, etc.) does not go through blo
 
 Default rules, in order: leaves (hoe), saplings (hoe), flowers (hoe or shears), crops + nether wart (hoe), grass and ferns (hoe or shears). All accept Silk Touch. Leaves come before flowers on purpose: since 1.21.5 `#minecraft:flowers` contains `cherry_leaves`, `flowering_azalea_leaves` and `mangrove_propagule`.
 
-Config is plain Gson (`config/harvest-tools.json`), loaded once in `onInitialize`. Ids that do not resolve on the running version are skipped with a warning, so the same file works from 1.20 to 26.2.
+Config is plain Gson (`config/harvest-tools.json`), loaded in `onInitialize` and again whenever `MinecraftServer.reloadResources` runs (`/reload`, datapack changes) through `MinecraftServerMixin`. Ids that do not resolve on the running version are skipped with a warning, so the same file works from 1.20 to 26.2.
 
 ## Multi-version layout
 
@@ -44,7 +44,7 @@ Version differences that actually matter for this mod, all verified with `javap`
 - `LootContextParams.TOOL` is a `ContextKey<ItemInstance>` from 26.1 (an interface `ItemStack` implements). `DropRules.tool` narrows it back to `ItemStack` behind `//? if >=26.1`.
 - Enchantments on an item are a `Map<Enchantment, Integer>` before 1.20.5 and `ItemEnchantments` of `Holder<Enchantment>` from 1.20.5. Handled in `CompiledRule.hasEnchantment` behind `//? if <1.20.5`.
 - `LootContextParam<T>` became `ContextKey<T>` in 1.21.2, but `getOptionalParameter` kept its name, so no change in source.
-- `BlockStateBase.getDrops(LootParams.Builder)`, `Registry.getKey`, `Holder.unwrapKey`, `TagKey.create`, `Identifier.tryParse` and `is(TagKey)` on items and block states are identical on every node.
+- `BlockStateBase.getDrops(LootParams.Builder)`, `MinecraftServer.reloadResources(Collection<String>)`, `Registry.getKey`, `Holder.unwrapKey`, `TagKey.create`, `Identifier.tryParse` and `is(TagKey)` on items and block states are identical on every node.
 
 Mixin `compatibilityLevel` and the Java toolchain follow the node (17 / 21 / 25), each subproject gets its own `run/<node>/` directory so worlds are never opened by an older version by accident.
 

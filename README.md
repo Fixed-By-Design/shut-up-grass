@@ -22,7 +22,7 @@ Fabric, Minecraft 1.20 through 26.2, one codebase built with [Stonecutter](https
 }
 ```
 
-`non_player_breaks` is `VANILLA` (leaf decay, pistons, water, explosions keep vanilla drops) or `APPLY_RULES` (those breaks drop nothing). Unknown ids and tags are ignored, so one config works on every supported version. Add `minecraft:air` to `tools` to allow bare hands.
+The config is re-read on `/reload`. `non_player_breaks` is `VANILLA` (leaf decay, pistons, water, explosions keep vanilla drops) or `APPLY_RULES` (those breaks drop nothing). Unknown ids and tags are ignored, so one config works on every supported version. Add `minecraft:air` to `tools` to allow bare hands.
 
 See [docs/DESIGN.md](docs/DESIGN.md) for how the mod works and how the multi-version build is laid out.
 
@@ -36,3 +36,7 @@ See [docs/DESIGN.md](docs/DESIGN.md) for how the mod works and how the multi-ver
 ```
 
 Java 17, 21 and 25 must be installed; Gradle picks the toolchain per version.
+
+## Testing
+
+`scripts/drop_test.py <node> [legacy]` boots the dev server of one node, enables rcon on it and runs `/loot spawn ... mine ...` against poppies, leaves, saplings, wheat, nether wart and grass with a hand, a hoe, shears, a plain pickaxe and a Silk Touch pickaxe, printing what dropped. Set `non_player_breaks` to `APPLY_RULES` in `run/<node>/config/harvest-tools.json` first, since rcon has no player entity. Pass `legacy` for 1.20.1 to 1.20.4.
