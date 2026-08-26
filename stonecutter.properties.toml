@@ -1,7 +1,7 @@
 mod.id = "shut-up-grass"
 mod.name = "Shut Up, Grass"
 mod.group = "com.akitain"
-mod.version = "0.1.0"
+mod.version = "0.1"
 
 deps.fabric_loader = "0.19.3"
 loomx.loom_version = "1.17.20"
