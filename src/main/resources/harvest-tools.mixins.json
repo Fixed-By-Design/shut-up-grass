@@ -3,7 +3,8 @@
     "package": "com.akitain.harvesttools.mixin",
     "compatibilityLevel": "${java}",
     "mixins": [
-        "BlockStateBaseMixin"
+        "BlockStateBaseMixin",
+        "MinecraftServerMixin"
     ],
     "injectors": {
         "defaultRequire": 1

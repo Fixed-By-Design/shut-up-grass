@@ -12,6 +12,10 @@ public class HarvestTools implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        reload();
+    }
+
+    public static void reload() {
         HarvestToolsConfig config = HarvestToolsConfig.load();
         DropRules.reload(config);
         LOGGER.info("Harvest Tools ready for Minecraft {} with {} rules", MINECRAFT, config.rules.size());
