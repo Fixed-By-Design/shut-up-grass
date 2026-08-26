@@ -14,7 +14,7 @@ Fabric, Minecraft 1.20 through 26.2, one codebase built with [Stonecutter](https
   "rules": [
     {
       "name": "leaves",
-      "blocks": ["#minecraft:leaves"],
+      "blocks": ["#minecraft:leaves", "minecraft:leaf_litter"],
       "tools": ["#minecraft:hoes"],
       "enchantments": ["minecraft:silk_touch"]
     }

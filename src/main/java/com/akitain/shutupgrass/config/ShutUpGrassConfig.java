@@ -55,11 +55,18 @@ public final class ShutUpGrassConfig {
         List<String> hoe = List.of("#minecraft:hoes");
         List<String> hoeOrShears = List.of("#minecraft:hoes", "minecraft:shears");
         List<DropRule> rules = new ArrayList<>();
-        rules.add(new DropRule("leaves", List.of("#minecraft:leaves"), hoe, silkTouch));
+        rules.add(new DropRule("leaves", List.of("#minecraft:leaves", "minecraft:leaf_litter"), hoe, silkTouch));
         rules.add(new DropRule("saplings", List.of("#minecraft:saplings"), hoe, silkTouch));
         rules.add(new DropRule("flowers", List.of("#minecraft:flowers", "#minecraft:small_flowers", "#minecraft:tall_flowers"), hoeOrShears, silkTouch));
         rules.add(new DropRule("crops", List.of("#minecraft:crops", "minecraft:nether_wart"), hoe, silkTouch));
-        rules.add(new DropRule("grass", List.of("minecraft:grass", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"), hoeOrShears, silkTouch));
+        rules.add(new DropRule("foliage", List.of(
+                "minecraft:grass", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern",
+                "minecraft:short_dry_grass", "minecraft:tall_dry_grass",
+                "minecraft:bush", "minecraft:firefly_bush", "minecraft:dead_bush",
+                "minecraft:moss_carpet", "minecraft:pale_moss_carpet",
+                "minecraft:vine", "minecraft:weeping_vines", "minecraft:weeping_vines_plant",
+                "minecraft:twisting_vines", "minecraft:twisting_vines_plant", "minecraft:hanging_roots",
+                "minecraft:glow_lichen"), hoeOrShears, silkTouch));
         return rules;
     }
 }

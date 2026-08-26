@@ -12,7 +12,7 @@ Decision order in `DropRules.allows`:
 
 Right-click harvesting (sweet berries, cave vines, etc.) does not go through block loot and is untouched.
 
-Default rules, in order: leaves (hoe), saplings (hoe), flowers (hoe or shears), crops + nether wart (hoe), grass and ferns (hoe or shears). All accept Silk Touch. Leaves come before flowers on purpose: since 1.21.5 `#minecraft:flowers` contains `cherry_leaves`, `flowering_azalea_leaves` and `mangrove_propagule`.
+Default rules, in order: leaves + `leaf_litter` (hoe), saplings (hoe), flowers (hoe or shears), crops + nether wart (hoe), foliage (hoe or shears). All accept Silk Touch. The `foliage` rule covers grass, ferns, dry grass, bushes, `firefly_bush`, `dead_bush`, moss carpets, vines, `hanging_roots` and `glow_lichen` by explicit id, because no single vanilla tag groups ground vegetation. Leaves come before flowers on purpose: since 1.21.5 `#minecraft:flowers` contains `cherry_leaves`, `flowering_azalea_leaves` and `mangrove_propagule`, and `leaf_litter` is in neither `#leaves` nor `#flowers` so it needs the explicit id. Sugar cane, cactus, bamboo, kelp, seagrass, cave vines, sweet berry bush, dripleaves and lily pads are left vanilla by choice.
 
 Config is plain Gson (`config/shut-up-grass.json`), loaded in `onInitialize` and again whenever `MinecraftServer.reloadResources` runs (`/reload`, datapack changes) through `MinecraftServerMixin`. Ids that do not resolve on the running version are skipped with a warning, so the same file works from 1.20 to 26.2.
 
