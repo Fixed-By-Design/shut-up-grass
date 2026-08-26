@@ -85,7 +85,7 @@ publishMods {
     dryRun = providers.environmentVariable("MODRINTH_TOKEN").map { it.isBlank() }.orElse(true)
 
     modrinth {
-        projectId = "shut-up-grass"
+        projectId = "1oQ8Ut6e"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         val releases = sc.properties.rawOrNull("mod", "mc_releases")?.asList().orEmpty().map { it.toString() }
         minecraftVersions.addAll(releases)
