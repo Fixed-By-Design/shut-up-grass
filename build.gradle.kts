@@ -1,5 +1,9 @@
+import me.modmuss50.mpp.ReleaseType
+import me.modmuss50.mpp.platforms.modrinth.ModrinthEnvironment
+
 plugins {
     id("dev.kikugie.loom-back-compat")
+    id("me.modmuss50.mod-publish-plugin") version "2.2.0"
 }
 
 version = "${property("mod.version")}+${sc.current.version}"
@@ -65,5 +69,26 @@ tasks {
         inputs.property("version", project.property("mod.version"))
         from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
+    }
+}
+
+
+publishMods {
+    file = loomx.modJar.flatMap { it.archiveFile }
+    version = project.version.toString()
+    displayName = "Shut Up, Grass ${property("mod.version")} (${sc.current.version})"
+    changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.orElse("See the GitHub release notes.")
+    type = ReleaseType.STABLE
+    modLoaders.add("fabric")
+
+    // No token in the environment means every publish task is a dry run, so it never uploads by accident.
+    dryRun = providers.environmentVariable("MODRINTH_TOKEN").map { it.isBlank() }.orElse(true)
+
+    modrinth {
+        projectId = "shut-up-grass"
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        val releases = sc.properties.rawOrNull("mod", "mc_releases")?.asList().orEmpty().map { it.toString() }
+        minecraftVersions.addAll(releases)
+        environment = ModrinthEnvironment.SERVER_ONLY_CLIENT_OPTIONAL
     }
 }
