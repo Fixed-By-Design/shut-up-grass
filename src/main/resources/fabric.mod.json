@@ -1,0 +1,21 @@
+{
+    "schemaVersion": 1,
+    "id": "${id}",
+    "version": "${version}",
+    "name": "${name}",
+    "description": "Vegetation only drops when broken with the right tool. Every rule is configurable.",
+    "authors": ["Aqu1tain"],
+    "contact": {
+        "sources": "https://github.com/Fixed-By-Design/harvest-tools"
+    },
+    "license": "CC-BY-NC-SA-4.0",
+    "environment": "*",
+    "entrypoints": {
+        "main": ["com.akitain.harvesttools.HarvestTools"]
+    },
+    "mixins": ["harvest-tools.mixins.json"],
+    "depends": {
+        "fabricloader": ">=0.15",
+        "minecraft": "${minecraft}"
+    }
+}

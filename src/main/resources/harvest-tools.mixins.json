@@ -1,0 +1,11 @@
+{
+    "required": true,
+    "package": "com.akitain.harvesttools.mixin",
+    "compatibilityLevel": "${java}",
+    "mixins": [
+        "BlockStateBaseMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
