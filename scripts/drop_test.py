@@ -71,6 +71,16 @@ cases = [
     ("grass, shears", grass, "minecraft:shears"),
     ("poppy, armor stand as breaker", "minecraft:poppy", "@armorstand"),
 ]
+if mc >= (1, 21, 5):
+    cases += [
+        ("leaf litter, hand", "minecraft:leaf_litter", ""),
+        ("leaf litter, hoe", "minecraft:leaf_litter", "minecraft:iron_hoe"),
+        ("leaf litter, shears", "minecraft:leaf_litter", "minecraft:shears"),
+        ("short dry grass, hand", "minecraft:short_dry_grass", ""),
+        ("short dry grass, shears", "minecraft:short_dry_grass", "minecraft:shears"),
+        ("bush, hand", "minecraft:bush", ""),
+        ("bush, hoe", "minecraft:bush", "minecraft:iron_hoe"),
+    ]
 
 server = subprocess.Popen(["./gradlew", f":{node}:runServer", "--console=plain"], stdout=open(log_path, "w"), stderr=subprocess.STDOUT)
 for _ in range(90):

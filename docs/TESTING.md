@@ -20,6 +20,9 @@ Every node ships a different jar compiled against a different Minecraft, so each
 | wheat age 7 | 0 | | wheat + seeds | | |
 | nether wart age 3 | 0 | | 2-4 | | |
 | grass / short grass | 0 | | | 1 | |
+| leaf litter (1.21.5+) | 0 | | 1 | 0 | |
+| short dry grass (1.21.5+) | 0 | | | 1 | |
+| bush (1.21.5+) | 0 | | 1 | | |
 | poppy, armor stand as breaker | 0 | | | | |
 
 5. `/reload` re-reads the config: flip `non_player_breaks` on disk, run `reload`, the poppy-by-hand result changes without a restart.
@@ -34,6 +37,8 @@ rcon cannot break a block as a player, so the `breaker instanceof Player` path a
 4. Break mature wheat by hand: nothing. With a hoe: wheat and seeds, Fortune still applies.
 5. Break nether wart by hand: nothing. With a hoe: nether wart.
 6. Break short grass with shears: grass. By hand: nothing (vanilla would give seeds sometimes).
+6b. On 1.21.5+: break leaf litter by hand (nothing), with a hoe (drops), with shears (nothing, it counts as leaves). Break dry grass or a bush by hand (nothing), with shears or hoe (drops).
+6c. On 1.21.5+: break sugar cane, a cactus or bamboo by hand: vanilla drops. Right-click a mature sweet berry bush: berries. These are intentionally left ungated.
 7. Right-click a sweet berry bush: berries as in vanilla (harvesting does not go through block loot).
 8. Non-player breaks with the default `VANILLA` policy stay vanilla: let leaves decay (saplings can drop), push a flower with a piston, flood a wheat field, blow up leaves with TNT.
 9. Same four with `APPLY_RULES`: nothing drops.
@@ -48,7 +53,7 @@ rcon cannot break a block as a player, so the `breaker instanceof Player` path a
 - 1.20.6: Java 21, item components, `[enchantments={levels:{...}}]` syntax, enchantments read through `ItemEnchantments`.
 - 1.21.1: data-driven enchantments; check a Silk Touch book applied at an anvil still counts.
 - 1.21.4: pale oak leaves and sapling, eyeblossoms, all covered by the vanilla tags.
-- 1.21.5: `[enchantments={"minecraft:silk_touch":1}]` syntax, `#minecraft:flowers` now contains `cherry_leaves`, `flowering_azalea_leaves` and `mangrove_propagule` (rule order handles it: leaves and saplings win), new `wildflowers`, `bush`, `firefly_bush`, `cactus_flower`; `#minecraft:tall_flowers` is gone and is ignored.
+- 1.21.5: `[enchantments={"minecraft:silk_touch":1}]` syntax, `#minecraft:flowers` now contains `cherry_leaves`, `flowering_azalea_leaves` and `mangrove_propagule` (rule order handles it: leaves and saplings win), `wildflowers` (in `#flowers`, so already gated). New ground plants NOT in any leaf/flower tag are gated by explicit id in the `leaves` and `foliage` rules: `leaf_litter`, `short_dry_grass`, `tall_dry_grass`, `bush`, `firefly_bush`. `#minecraft:tall_flowers` is gone and is ignored. `sugar_cane`, `cactus`, `bamboo`, `kelp`, `seagrass`, `cave_vines`, `sweet_berry_bush`, dripleaves and `lily_pad` are intentionally left vanilla.
 - 1.21.11: `ResourceLocation` is `Identifier`, gamerules in a registry; nothing user-visible.
 - 26.1.x: Java 25, unobfuscated game, `TOOL` is an `ItemInstance`, `copper_hoe` in `#minecraft:hoes`.
 - 26.2.x: item and block id split; Vulkan backend is client-only and irrelevant to this mod.
