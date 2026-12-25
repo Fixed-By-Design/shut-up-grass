@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public final class ShutUpGrassConfig {
     private static final Gson GSON = new GsonBuilder()
@@ -31,6 +32,8 @@ public final class ShutUpGrassConfig {
             ShutUpGrassConfig config = GSON.fromJson(Files.readString(file), ShutUpGrassConfig.class);
             if (config == null) return writeDefaults(file);
             if (config.rules == null) config.rules = new ArrayList<>();
+            if (config.rules.removeIf(Objects::isNull)) ShutUpGrass.LOGGER.warn("Ignoring empty rules in {}, check for a trailing comma", file);
+            config.rules.forEach(DropRule::dropMissingEntries);
             if (config.nonPlayerBreaks == null) config.nonPlayerBreaks = NonPlayerBreaks.VANILLA;
             return config;
         } catch (IOException | RuntimeException e) {
