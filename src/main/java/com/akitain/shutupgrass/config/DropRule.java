@@ -2,6 +2,7 @@ package com.akitain.shutupgrass.config;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public final class DropRule {
     public String name = "";
@@ -17,5 +18,18 @@ public final class DropRule {
         this.blocks = blocks;
         this.tools = tools;
         this.enchantments = enchantments;
+    }
+
+    // Gson leaves null wherever the JSON says null or has a trailing comma.
+    void dropMissingEntries() {
+        blocks = withoutNulls(blocks);
+        tools = withoutNulls(tools);
+        enchantments = withoutNulls(enchantments);
+    }
+
+    private static List<String> withoutNulls(List<String> entries) {
+        if (entries == null) return new ArrayList<>();
+        entries.removeIf(Objects::isNull);
+        return entries;
     }
 }
