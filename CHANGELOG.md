@@ -1,3 +1,3 @@
-Shut Up, Grass 0.1
+Shut Up, Grass 0.1.1
 
-Vegetation only drops when broken with the right tool. Leaves, saplings, crops, nether wart and leaf litter need a hoe or any Silk Touch tool; flowers, grass and ground foliage also accept shears. Wrong tool or bare hands drops nothing. Sugar cane, cactus, bamboo, kelp, cave vines and sweet berries are left vanilla. Everything is configurable in config/shut-up-grass.json and reloads on /reload. Server-side, no Fabric API dependency.
+A mistake in config/shut-up-grass.json no longer stops the server from starting. Rules left empty by a trailing comma are skipped with a warning in the log, missing lists count as empty, and every valid rule still applies. The default rules have not changed.
